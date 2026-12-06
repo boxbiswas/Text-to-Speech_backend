@@ -16,7 +16,7 @@ const getPollyClient = () => {
 };
 
 export const getProviderVoices = async () => {
-    // --- AMAZON POLLY IMPLEMENTATION ---
+    /* --- AMAZON POLLY IMPLEMENTATION (COMMENTED OUT) ---
     const client = getPollyClient();
     let allVoices = [];
     let nextToken = undefined;
@@ -42,8 +42,9 @@ export const getProviderVoices = async () => {
         console.error("Polly DescribeVoices Error:", error);
         throw new Error(`Failed to fetch voices from Amazon Polly: ${error.message}`);
     }
+    --------------------------------------------------- */
 
-    /* --- ELEVENLABS IMPLEMENTATION (COMMENTED OUT) ---
+    // --- ELEVENLABS IMPLEMENTATION ---
     const { ELEVENLABS_API_KEY } = process.env;
     if (!ELEVENLABS_API_KEY) throw new Error("ELEVENLABS_API_KEY is missing in .env");
     const response = await fetch('https://api.elevenlabs.io/v1/voices', {
@@ -59,7 +60,6 @@ export const getProviderVoices = async () => {
         languageName: 'Multilingual',
         gender: v.labels?.gender || 'Neutral'
     }));
-    ---------------------------------------------------*/
 
     /* --- AZURE IMPLEMENTATION (COMMENTED OUT) ---
     const { TTS_API_KEY, TTS_REGION, TTS_ENDPOINT } = process.env;
@@ -80,7 +80,7 @@ export const getProviderVoices = async () => {
 };
 
 export const generateAudio = async (text, language, voice, format = 'mp3') => {
-    // --- AMAZON POLLY IMPLEMENTATION ---
+    /* --- AMAZON POLLY IMPLEMENTATION (COMMENTED OUT) ---
     const client = getPollyClient();
     
     // Map our internal format to Polly's OutputFormat
@@ -113,8 +113,9 @@ export const generateAudio = async (text, language, voice, format = 'mp3') => {
         }
         throw new Error(`Failed to generate audio from Amazon Polly: ${error.message}`);
     }
+    --------------------------------------------------- */
 
-    /* --- ELEVENLABS IMPLEMENTATION (COMMENTED OUT) ---
+    // --- ELEVENLABS IMPLEMENTATION ---
     const { ELEVENLABS_API_KEY } = process.env;
     if (!ELEVENLABS_API_KEY) throw new Error("ELEVENLABS_API_KEY is missing in .env");
     const url = `https://api.elevenlabs.io/v1/text-to-speech/${voice}`;
@@ -135,7 +136,6 @@ export const generateAudio = async (text, language, voice, format = 'mp3') => {
     const arrayBuffer = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
     return `data:audio/mp3;base64,${buffer.toString('base64')}`;
-    ---------------------------------------------------*/
 
     /* --- AZURE IMPLEMENTATION (COMMENTED OUT) ---
     const { TTS_API_KEY, TTS_REGION, TTS_ENDPOINT } = process.env;
